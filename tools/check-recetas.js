@@ -455,7 +455,7 @@ console.log("\n5. Integración en las páginas y configuración");
     !/\.cta-card\{[^}]*border:/.test(pagesCss) &&
     !/\.info-request-card\{[^}]*border:/.test(pagesCss));
   ok("contacto usa tipografía h3",
-    /#contact-order-heading\{ font-size:var\(--fs-h3\); \}/.test(homeCss));
+    /#contact-order-heading\{[^}]*font-size:var\(--fs-h3\);[^}]*\}/.test(homeCss));
   ok("comunidad usa la tipografía h2 compartida",
     /\.community h2\{[\s\S]*?font-size: var\(--fs-h2\);/.test(communityCss));
   var communityActions = (recetas.match(/<div class="community-actions">[\s\S]*?<\/div>/g) || []).join("\n");
