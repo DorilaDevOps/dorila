@@ -1,0 +1,423 @@
+[
+  {
+    "id": "DOR-CRE-101",
+    "slug": "tonico-regeneracion-y-firmeza",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Línea Nutritiva",
+    "nombre": "Tónico",
+    "beneficio": "Regeneración y firmeza",
+    "ingredientes": [
+      "Caléndula",
+      "Hinojo",
+      "Lavanda",
+      "Menta",
+      "Milenrama"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-102",
+    "slug": "balsamo-pieles-sensibles",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Línea Nutritiva",
+    "nombre": "Bálsamo",
+    "beneficio": "Pieles sensibles",
+    "ingredientes": [
+      "Propóleo",
+      "Manzanilla",
+      "Caléndula",
+      "Pétalos de rosa",
+      "Hamamelis"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-103",
+    "slug": "formula-rejuvenecedora",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Línea Nutritiva",
+    "nombre": "Fórmula Rejuvenecedora",
+    "beneficio": "Nutrición y rejuvenecimiento",
+    "ingredientes": [
+      "Propóleo",
+      "Marcela",
+      "Hamamelis",
+      "Manzanilla",
+      "Borraja",
+      "Olivo"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-104",
+    "slug": "equilibrante-piel-grasa",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Línea Equilibrante",
+    "nombre": "Piel Grasa",
+    "beneficio": "Equilibrio para piel grasa",
+    "ingredientes": [
+      "Caléndula",
+      "Hinojo",
+      "Bicarbonato de sodio"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-105",
+    "slug": "equilibrante-piel-deshidratada",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Línea Equilibrante",
+    "nombre": "Piel Deshidratada",
+    "beneficio": "Hidratación profunda",
+    "ingredientes": [
+      "Manzanilla",
+      "Pétalos de rosa",
+      "Aceite de olivo",
+      "Jojoba"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-106",
+    "slug": "equilibrante-piel-seca",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Línea Equilibrante",
+    "nombre": "Piel Seca",
+    "beneficio": "Nutrición para piel seca",
+    "ingredientes": [
+      "Caléndula",
+      "Manzanilla",
+      "Consuelda",
+      "Aceite de mirra",
+      "Colágeno",
+      "Jojoba"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-107",
+    "slug": "alivio-de-quemaduras",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Línea Reparadora",
+    "nombre": "Alivio de Quemaduras",
+    "beneficio": "Calma y repara la piel",
+    "ingredientes": [
+      "Caléndula",
+      "Yerba carnicera"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-108",
+    "slug": "cicatrizante-y-granitos",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Línea Reparadora",
+    "nombre": "Cicatrizante y Granitos",
+    "beneficio": "Cicatrizante y purificante",
+    "ingredientes": [
+      "Yerba carnicera",
+      "Caléndula",
+      "Orégano",
+      "Diente de león",
+      "Milenrama"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-109",
+    "slug": "estrias-y-celulitis",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Ritual Restaurador",
+    "nombre": "Estrías y Celulitis",
+    "beneficio": "Cuidado específico de la piel",
+    "ingredientes": [
+      "Centella asiática",
+      "Redondita de agua",
+      "Castaña de Indias",
+      "Diente de león"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-110",
+    "slug": "varices-y-piernas-cansadas",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Ritual Restaurador",
+    "nombre": "Várices y Piernas Cansadas",
+    "beneficio": "Alivio y ligereza",
+    "ingredientes": [
+      "Castaña de Indias",
+      "Ginkgo biloba",
+      "Árnica",
+      "Hamamelis",
+      "Palmita imperial"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-111",
+    "slug": "afecciones-dermicas",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Ritual Restaurador",
+    "nombre": "Afecciones Dérmicas",
+    "beneficio": "Eccema, sabañones, herpes, psoriasis y acné",
+    "ingredientes": [
+      "Manzanilla",
+      "Fumaria",
+      "Roble",
+      "Bardana",
+      "Zarzaparrilla",
+      "Ortiga",
+      "Orégano",
+      "Malva"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-112",
+    "slug": "picaduras",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Ritual Restaurador",
+    "nombre": "Picaduras",
+    "beneficio": "Calma la piel tras picaduras",
+    "ingredientes": [
+      "Alcanfor",
+      "Menta",
+      "Ortiga"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-113",
+    "slug": "alergias-cutaneas",
+    "grupo": "cosmetica",
+    "grupoLabel": "Tratamiento Integral para tu Piel",
+    "linea": "Ritual Restaurador",
+    "nombre": "Alergias Cutáneas",
+    "beneficio": "Suavidad para pieles reactivas",
+    "ingredientes": [
+      "Manzanilla",
+      "Caléndula"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-201",
+    "slug": "dolores-musculares",
+    "grupo": "herbolaria",
+    "grupoLabel": "Bienestar Corporal y Alivio Natural",
+    "linea": "Línea de Alivio Muscular y Articular",
+    "nombre": "Dolores Musculares",
+    "beneficio": "Alivio muscular",
+    "ingredientes": [
+      "Consuelda",
+      "Romero",
+      "Menta",
+      "Salvia"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-202",
+    "slug": "reuma-y-articulaciones",
+    "grupo": "herbolaria",
+    "grupoLabel": "Bienestar Corporal y Alivio Natural",
+    "linea": "Línea de Alivio Muscular y Articular",
+    "nombre": "Reuma y Articulaciones",
+    "beneficio": "Confort articular",
+    "ingredientes": [
+      "Ruda",
+      "Ortiga",
+      "Romero",
+      "Alcanfor"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-203",
+    "slug": "activador-de-la-circulacion",
+    "grupo": "herbolaria",
+    "grupoLabel": "Bienestar Corporal y Alivio Natural",
+    "linea": "Línea de Alivio Muscular y Articular",
+    "nombre": "Activador de la Circulación",
+    "beneficio": "Activa la circulación",
+    "ingredientes": [
+      "Ortiga",
+      "Romero"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-204",
+    "slug": "resfrios-y-gripe",
+    "grupo": "herbolaria",
+    "grupoLabel": "Bienestar Corporal y Alivio Natural",
+    "linea": "Línea Respiratoria y Digestiva",
+    "nombre": "Resfríos y Gripe",
+    "beneficio": "Acción expectorante",
+    "ingredientes": [
+      "Eucalipto",
+      "Salvia",
+      "Romero",
+      "Arrayán"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-205",
+    "slug": "alivio-abdominal",
+    "grupo": "herbolaria",
+    "grupoLabel": "Bienestar Corporal y Alivio Natural",
+    "linea": "Línea Respiratoria y Digestiva",
+    "nombre": "Alivio Abdominal",
+    "beneficio": "Confort digestivo",
+    "ingredientes": [
+      "Manzanilla",
+      "Melisa"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-206",
+    "slug": "descanso-y-relajacion",
+    "grupo": "herbolaria",
+    "grupoLabel": "Bienestar Corporal y Alivio Natural",
+    "linea": "Línea de Armonía y Energía",
+    "nombre": "Descanso y Relajación",
+    "beneficio": "Calma y descanso",
+    "ingredientes": [
+      "Melisa",
+      "Valeriana",
+      "Tilo"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  },
+  {
+    "id": "DOR-CRE-207",
+    "slug": "estimulante-y-revitalizante",
+    "grupo": "herbolaria",
+    "grupoLabel": "Bienestar Corporal y Alivio Natural",
+    "linea": "Línea de Armonía y Energía",
+    "nombre": "Fórmula Estimulante y Revitalizante",
+    "beneficio": "Energía y vitalidad",
+    "ingredientes": [
+      "Canela",
+      "Jengibre",
+      "Nuez moscada",
+      "Orégano"
+    ],
+    "precio": 500,
+    "imagen": "img/cremas-general.webp",
+    "imagen480": "img/cremas-general-480.webp",
+    "thumb": "img/cremas-general-thumb.webp",
+    "stock": 10,
+    "disponible": true
+  }
+]

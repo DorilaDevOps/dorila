@@ -10,8 +10,14 @@
 
   /* --- 1. DATOS --- */
   var PRODUCTS = window.DORILA_PRODUCTS || [];
+  var CREMAS = window.DORILA_CREMAS || [];
+  var ALL_PRODUCTS = PRODUCTS.concat(CREMAS);
   var PRODUCT_BY_SLUG = {};
-  PRODUCTS.forEach(function(p){ PRODUCT_BY_SLUG[p.slug] = p; });
+  var PRODUCT_BY_ID = {};
+  ALL_PRODUCTS.forEach(function(p){
+    if (p.slug) PRODUCT_BY_SLUG[p.slug] = p;
+    if (p.id) PRODUCT_BY_ID[p.id] = p;
+  });
 
   function hasStock(p){
     return !!p && !!p.vendible && Number(p.stock) > 0;
@@ -289,6 +295,14 @@
   });
 
   /* --- 4. RENDERIZADO Y FILTROS --- */
+  var creamsGrid = document.getElementById("creamsGrid");
+  function renderCreams(){
+    if (!creamsGrid) return;
+    var fragment = document.createDocumentFragment();
+    CREMAS.forEach(function(p){ fragment.appendChild(cardForProduct(p)); });
+    creamsGrid.replaceChildren(fragment);
+    initLazyLoading();
+  }
   var grid         = document.getElementById("productGrid");
   var cartCountEl  = document.getElementById("cartCount");
   var cartBtn      = document.getElementById("cartBtn");
@@ -324,7 +338,7 @@
       return r && r.id !== p.id && permitir(r);
     }).slice(0, 4);
     if (!related.length){
-      related = PRODUCTS.filter(function(r){
+      related = ALL_PRODUCTS.filter(function(r){
         return r.id !== p.id && r.category === p.category && permitir(r);
       }).slice(0, 4);
     }
@@ -620,8 +634,7 @@
   try { cart = JSON.parse(localStorage.getItem("dorila-cart") || "{}") || {}; } catch (err) { cart = {}; }
 
   function findProduct(id){
-    for (var i = 0; i < PRODUCTS.length; i++){ if (PRODUCTS[i].id === id) return PRODUCTS[i]; }
-    return null;
+    return PRODUCT_BY_ID[id] || null;
   }
   function priceOf(p){ return typeof p.priceNum === "number" ? p.priceNum : (parseInt(String(p.price || "").replace(/[^0-9]/g, ""), 10) || 0); }
   function cartTotalUnits(){

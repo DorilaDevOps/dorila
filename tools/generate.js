@@ -15,8 +15,7 @@ var crypto = require("crypto");
 var ROOT = path.resolve(__dirname, "..");
 var BASE = "https://dorila.netlify.app";
 var products = require("../js/productos.js");
-var bySlug = {};
-products.forEach(function(p){ bySlug[p.slug] = p; });
+
 
 function escList(items){
   return (items || []).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("\n");
@@ -72,9 +71,15 @@ try {
   process.exit(1);
 }
 
+var cremas = [];
+try { cremas = require(path.join(ROOT, "js", "cremas.js")); } catch (e) { cremas = []; }
+var allProducts = products.concat(cremas);
+var bySlug = {};
+allProducts.forEach(function(p){ bySlug[p.slug] = p; });
+
 var pages = [];
 
-products.forEach(function(p){
+allProducts.forEach(function(p){
   var slug = p.slug || slugify(p.name);
   var url = BASE + "/productos/" + slug + ".html";
   var absImg = BASE + "/" + p.img;
@@ -154,7 +159,7 @@ products.forEach(function(p){
     .filter(function(r){ return r && r.id !== p.id && r.toxicidad !== "EXTREMA" && (!p.vendible || r.vendible); })
     .slice(0, 4);
   if (!related.length){
-    related = products.filter(function(r){
+    related = allProducts.filter(function(r){
       return r.id !== p.id && r.category === p.category && r.toxicidad !== "EXTREMA" && (!p.vendible || r.vendible);
     }).slice(0, 4);
   }
@@ -278,6 +283,10 @@ ROOT_PAGES.forEach(function(file){
   after = after.replace(/href="productos\.html"/g, 'href="/productos/"');
   after = after.replace(/Nombre, uso o nombre científico…/g, "Nombre, sinónimo, uso o nombre científico…");
   after = after.replace(/(<script src="\/?js\/[^"?]+)(?:\?v=[^"]*)?(")/g, "$1?v=" + ASSET_VERSION + "$2");
+  after = after.replace(/(<script src="(\/?js\/productos\.js)\?v=[^"]+" defer><\/script>)(?!\s*<script src="\/?js\/cremas\.js)/g, function(m, tag, prod){
+    var prefix = prod.indexOf('/') === 0 ? '/' : '';
+    return tag + '\n<script src="' + prefix + 'js/cremas.js?v=' + ASSET_VERSION + '" defer></script>';
+  });
   after = after.replace(/(<link rel="stylesheet" href="\/?asset\/[^"?]+)(?:\?v=[^"]*)?(")/g, "$1?v=" + ASSET_VERSION + "$2");
   if (file === "productos.html"){
     after = after.replace(/(<[^<>]*?\s(?:src|href)=")(?!\/|#|https?:|mailto:|tel:|data:)([^"]+)(")/g, function(_, open, value, close){

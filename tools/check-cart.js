@@ -15,6 +15,9 @@ var vm = require("vm");
 
 var ROOT = path.resolve(__dirname, "..");
 var PRODUCTS = require(path.join(ROOT, "js", "productos.js"));
+var CREMAS = [];
+try { CREMAS = require(path.join(ROOT, "js", "cremas.js")); } catch (e) { CREMAS = []; }
+var ALL_PRODUCTS = PRODUCTS.concat(CREMAS);
 var KEY = "dorila-cart";
 
 var passed = 0;
@@ -358,9 +361,9 @@ console.log("\n6. Fichas generadas — catálogo, carrito y seguridad");
   var files = fs.readdirSync(dir).filter(function(f){ return /\.html$/.test(f); });
   var fichas = files.filter(function(f){ return !REDIRECTS[f]; });
   var byId = {}, byFile = {};
-  PRODUCTS.forEach(function(p){ byId[p.id] = p; byFile[p.slug + ".html"] = p; });
+  ALL_PRODUCTS.forEach(function(p){ byId[p.id] = p; byFile[p.slug + ".html"] = p; });
 
-  check("generadas " + PRODUCTS.length + " fichas", fichas.length, PRODUCTS.length);
+  check("generadas " + ALL_PRODUCTS.length + " fichas", fichas.length, ALL_PRODUCTS.length);
 
   var sinProducto = [], sinBoton = [], botonInvalido = [], idInvalido = [];
   var sinCartJs = [], sinVersion = [], tokens = [], sinAlertaExtrema = [];

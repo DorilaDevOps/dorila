@@ -46,9 +46,15 @@
     return isNaN(n) ? Infinity : Math.max(0, n);
   }
 
+  function allProducts(){
+    var products = (window.DORILA_PRODUCTS || []).slice();
+    if (window.DORILA_CREMAS && window.DORILA_CREMAS.length) products = products.concat(window.DORILA_CREMAS);
+    return products;
+  }
+
   function sanitize(cart){
-    var products = window.DORILA_PRODUCTS;
-    if (!products || !products.length) return cart;
+    var products = allProducts();
+    if (!products.length) return cart;
     var clean = {};
     products.forEach(function(p){
       var n = parseInt(cart[p.id], 10);
