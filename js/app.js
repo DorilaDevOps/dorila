@@ -506,7 +506,6 @@
   function showSkeleton(count){
     var fragment = document.createDocumentFragment();
     for (var i = 0; i < count; i++) fragment.appendChild(skeletonCard());
-    if (lazyObserver) lazyObserver.disconnect();
     grid.replaceChildren(fragment);
     grid.setAttribute("aria-busy", "true");
     if (loadMoreBtn) loadMoreBtn.hidden = true;
@@ -547,7 +546,6 @@
       if (token !== renderToken) return;
       var fragment = document.createDocumentFragment();
       shown.forEach(function(p){ fragment.appendChild(cardForProduct(p)); });
-      if (lazyObserver) lazyObserver.disconnect();
       grid.replaceChildren(fragment);
       grid.removeAttribute("aria-busy");
       if (isPreview){
@@ -852,6 +850,7 @@
   renderCart();
   var initialParams = new URLSearchParams(window.location.search);
   if (initialParams.get("open-cart") === "1") openCart();
+  renderCreams();
   render();
 
   /* Deep links: ?categoria=cremas y ?p=nombre-del-producto */
