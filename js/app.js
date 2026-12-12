@@ -74,6 +74,7 @@
     var img = document.createElement("img");
     img.className = "card-img" + (imageClass ? " " + imageClass : "");
     img.src = thumbUrl(fullUrl);
+    img.dataset.src = siteUrl(fullUrl);
     img.alt = alt;
     img.loading = "lazy";
     img.decoding = "async";
@@ -302,6 +303,23 @@
     CREMAS.forEach(function(p){ fragment.appendChild(cardForProduct(p)); });
     creamsGrid.replaceChildren(fragment);
     initLazyLoading();
+    var cards = creamsGrid.querySelectorAll(".product-card");
+    for (var i = 0; i < cards.length; i++){
+      cards[i].classList.add("cream-reveal");
+      cards[i].style.transitionDelay = Math.min(i, 8) * 60 + "ms";
+    }
+    if ("IntersectionObserver" in window){
+      var creamObs = new IntersectionObserver(function(entries, obs){
+        entries.forEach(function(entry){
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      for (var j = 0; j < cards.length; j++) creamObs.observe(cards[j]);
+    } else {
+      for (var k = 0; k < cards.length; k++) cards[k].classList.add("is-visible");
+    }
   }
   var grid         = document.getElementById("productGrid");
   var cartCountEl  = document.getElementById("cartCount");
