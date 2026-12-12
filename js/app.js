@@ -297,10 +297,28 @@
 
   /* --- 4. RENDERIZADO Y FILTROS --- */
   var creamsGrid = document.getElementById("creamsGrid");
+  var creamGroup = "";
+  var creamQuery = "";
+  function creamMatches(p, q){
+    var norm = normalizarTexto(q);
+    if (!norm) return true;
+    var texto = [p.name, p.beneficio, p.linea, p.grupoLabel, p.desc, (p.ingredientes || []).join(" ")].join(" ");
+    return normalizarTexto(texto).indexOf(norm) !== -1;
+  }
   function renderCreams(){
     if (!creamsGrid) return;
+    var list = CREMAS.filter(function(p){
+      var matchesGroup = !creamGroup || p.grupo === creamGroup;
+      return matchesGroup && creamMatches(p, creamQuery);
+    });
     var fragment = document.createDocumentFragment();
-    CREMAS.forEach(function(p){ fragment.appendChild(cardForProduct(p)); });
+    list.forEach(function(p){ fragment.appendChild(cardForProduct(p)); });
+    if (!list.length){
+      var empty = document.createElement("p");
+      empty.className = "cream-empty";
+      empty.textContent = "No se encontraron cremas con ese filtro.";
+      fragment.appendChild(empty);
+    }
     creamsGrid.replaceChildren(fragment);
     initLazyLoading();
     var cards = creamsGrid.querySelectorAll(".product-card");
@@ -402,10 +420,6 @@
     card.setAttribute("tabindex", "0");
     card.setAttribute("aria-label", "Abrir ficha de " + p.name);
 
-    var media = document.createElement("div");
-    media.className = "product-media";
-    media.appendChild(buildCardImg(p.img, p.name + ", hierba medicinal de DORILA", p.imageClass));
-
     var badge = p.toxicidad && p.toxicidad !== "SEGURA" && p.toxicidad !== "NO_DETERMINADA"
       ? "<span class=\"tox-badge " + (p.alertClass || "") + "\">" + p.toxicidadLabel + "</span>"
       : "";
@@ -416,16 +430,44 @@
         "</button>"
       : "";
 
+    var media = document.createElement("div");
+    media.className = "product-media";
+    var altText = p.name + (p.category === "cremas" ? ", crema artesanal de DORILA" : ", hierba medicinal de DORILA");
+    media.appendChild(buildCardImg(p.img, altText, p.imageClass));
+
     var body = document.createElement("div");
     body.className = "product-body";
-    body.innerHTML =
-      "<h3>" + p.name + "</h3>" +
-      "<p>" + (p.desc || p.botanicalDesc || "") + "</p>" +
-      badge +
-      "<div class=\"product-footer\">" +
-        "<span class=\"product-price\">" + (p.price || availability) + "</span>" +
-        addButton +
-      "</div>";
+
+    if (p.category === "cremas"){
+      var top = document.createElement("div");
+      top.className = "card-top";
+      var intro = document.createElement("div");
+      intro.className = "card-intro";
+      intro.innerHTML =
+        "<h3>" + p.name + "</h3>" +
+        "<p>" + (p.desc || p.botanicalDesc || "") + "</p>" +
+        badge;
+      top.appendChild(intro);
+      top.appendChild(media);
+      body.innerHTML =
+        "<div class=\"product-footer\">" +
+          "<span class=\"product-price\">" + (p.price || availability) + "</span>" +
+          addButton +
+        "</div>";
+      card.appendChild(top);
+      card.appendChild(body);
+    } else {
+      body.innerHTML =
+        "<h3>" + p.name + "</h3>" +
+        "<p>" + (p.desc || p.botanicalDesc || "") + "</p>" +
+        badge +
+        "<div class=\"product-footer\">" +
+          "<span class=\"product-price\">" + (p.price || availability) + "</span>" +
+          addButton +
+        "</div>";
+      card.appendChild(media);
+      card.appendChild(body);
+    }
 
     var addBtn = body.querySelector(".add-btn");
     if (addBtn) addBtn.addEventListener("click", function(e){
@@ -446,8 +488,6 @@
     });
     card.addEventListener("click", function(){ openProductModal(p.slug); });
 
-    card.appendChild(media);
-    card.appendChild(body);
     return card;
   }
 
@@ -620,6 +660,37 @@
     });
   });
 
+  /* Filtros y buscador de cremas */
+  var creamFilters = document.getElementById("creamFilters");
+  var creamSearch = document.getElementById("creamSearch");
+  var creamSearchClear = document.getElementById("creamSearchClear");
+  var scheduleRenderCreams = debounce(renderCreams, 150);
+  if (creamFilters){
+    creamFilters.querySelectorAll(".filter-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        creamFilters.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        creamGroup = btn.dataset.group || "";
+        renderCreams();
+      });
+    });
+  }
+  if (creamSearch){
+    creamSearch.addEventListener("input", function(){
+      creamQuery = creamSearch.value || "";
+      if (creamSearchClear) creamSearchClear.classList.toggle("is-visible", creamSearch.value.length > 0);
+      scheduleRenderCreams();
+    });
+  }
+  if (creamSearchClear && creamSearch){
+    creamSearchClear.addEventListener("click", function(){
+      creamSearch.value = "";
+      creamQuery = "";
+      creamSearchClear.classList.remove("is-visible");
+      renderCreams();
+      creamSearch.focus();
+    });
+  }
   /* Buscador inline */
   var searchInput = document.getElementById("searchInput");
   var searchClear = document.getElementById("searchClear");
