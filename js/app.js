@@ -297,6 +297,10 @@
 
   /* --- 4. RENDERIZADO Y FILTROS --- */
   var creamsGrid = document.getElementById("creamsGrid");
+  var loadMoreCreamsBtn = document.getElementById("loadMoreCreams");
+  var CREAMS_INITIAL = 2;
+  var CREAMS_PAGE = 2;
+  var creamVisible = CREAMS_INITIAL;
   var creamGroup = "";
   var creamQuery = "";
   function creamMatches(p, q){
@@ -308,12 +312,15 @@
   function renderCreams(){
     if (!creamsGrid) return;
     var list = CREMAS.filter(function(p){
-      var matchesGroup = !creamGroup || p.grupo === creamGroup;
+      var matchesGroup = !creamGroup || normalizarTexto(p.grupoLabel) === normalizarTexto(creamGroup);
       return matchesGroup && creamMatches(p, creamQuery);
     });
+    var isDefaultView = !creamGroup && !normalizarTexto(creamQuery);
+    var visible = isDefaultView ? Math.min(creamVisible, list.length) : list.length;
+    var shown = list.slice(0, visible);
     var fragment = document.createDocumentFragment();
-    list.forEach(function(p){ fragment.appendChild(cardForProduct(p)); });
-    if (!list.length){
+    shown.forEach(function(p){ fragment.appendChild(cardForProduct(p)); });
+    if (!shown.length){
       var empty = document.createElement("p");
       empty.className = "cream-empty";
       empty.textContent = "No se encontraron cremas con ese filtro.";
@@ -321,6 +328,7 @@
     }
     creamsGrid.replaceChildren(fragment);
     initLazyLoading();
+    if (loadMoreCreamsBtn) loadMoreCreamsBtn.hidden = !(isDefaultView && visible < list.length);
     var cards = creamsGrid.querySelectorAll(".product-card");
     for (var i = 0; i < cards.length; i++){
       cards[i].classList.add("cream-reveal");
@@ -671,6 +679,7 @@
         creamFilters.querySelectorAll(".filter-btn").forEach(function(b){ b.classList.remove("is-active"); });
         btn.classList.add("is-active");
         creamGroup = btn.dataset.group || "";
+        creamVisible = CREAMS_INITIAL;
         renderCreams();
       });
     });
@@ -679,6 +688,7 @@
     creamSearch.addEventListener("input", function(){
       creamQuery = creamSearch.value || "";
       if (creamSearchClear) creamSearchClear.classList.toggle("is-visible", creamSearch.value.length > 0);
+      creamVisible = CREAMS_INITIAL;
       scheduleRenderCreams();
     });
   }
@@ -686,9 +696,16 @@
     creamSearchClear.addEventListener("click", function(){
       creamSearch.value = "";
       creamQuery = "";
+      creamVisible = CREAMS_INITIAL;
       creamSearchClear.classList.remove("is-visible");
       renderCreams();
       creamSearch.focus();
+    });
+  }
+  if (loadMoreCreamsBtn){
+    loadMoreCreamsBtn.addEventListener("click", function(){
+      creamVisible += CREAMS_PAGE;
+      renderCreams();
     });
   }
   /* Buscador inline */
